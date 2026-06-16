@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodrigo Silva — Game Designer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#12151f;--navy2:#1a1e2e;--navy3:#222840;
+  --accent:#c8d0ff;--accent2:#7b8cde;
+  --text:#eef0f8;--muted:#7a80a0;
+  --border:rgba(255,255,255,0.07);--white:#ffffff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;}
+nav::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(18,21,31,.95),transparent);pointer-events:none;}
+.nav-logo{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--text);position:relative;text-transform:uppercase;}
+.nav-links{display:flex;gap:2.5rem;position:relative;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3rem 5rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(123,140,222,0.08) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(200,208,255,0.04) 0%,transparent 50%);}
+.hero-line{position:absolute;top:0;right:12rem;width:1px;height:100%;background:var(--border);}
+.hero-num{position:absolute;top:50%;right:3rem;transform:translateY(-50%) rotate(90deg);font-family:'Syne',sans-serif;font-size:11px;color:var(--muted);letter-spacing:.2em;}
+.hero-inner{max-width:1100px;position:relative;}
+.hero-tag{font-size:11px;letter-spacing:.2em;color:var(--accent2);text-transform:uppercase;margin-bottom:1.5rem;font-weight:500;}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(4rem,10vw,9rem);font-weight:800;line-height:.95;color:var(--white);margin-bottom:2rem;letter-spacing:-.02em;}
+.hero-title em{font-style:normal;color:var(--accent2);}
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.hero-desc{max-width:420px;font-size:.95rem;color:var(--muted);line-height:1.7;}
+.hero-ctas{display:flex;gap:1rem;align-items:center;}
+.btn-main{background:var(--white);color:var(--navy);padding:.8rem 2rem;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:opacity .2s;}
+.btn-main:hover{opacity:.85;}
+.btn-ghost{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .2s,border-color .2s;}
+.btn-ghost:hover{color:var(--text);border-color:var(--muted);}
+.hero-scroll{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--border),var(--accent2));animation:scrollPulse 2s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+#about{background:var(--navy2);padding:8rem 3rem;}
+.container{max-width:1100px;margin:0 auto;}
+.section-eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent2);text-transform:uppercase;font-weight:500;margin-bottom:1rem;}
+.section-heading{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:800;line-height:1;color:var(--white);margin-bottom:4rem;letter-spacing:-.02em;}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start;}
+.about-bio p{font-size:.95rem;color:var(--muted);line-height:1.85;margin-bottom:1.25rem;}
+.about-bio strong{color:var(--text);font-weight:500;}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0;}
+.tag{font-size:10px;padding:.3rem .85rem;border:1px solid var(--border);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;}
+.contact-rows{display:flex;flex-direction:column;gap:.65rem;margin-top:2rem;}
+.contact-row{display:flex;align-items:center;gap:.75rem;font-size:13px;color:var(--muted);}
+.contact-row a{color:var(--muted);text-decoration:none;transition:color .2s;}
+.contact-row a:hover{color:var(--text);}
+.c-dash{width:16px;height:1px;background:var(--accent2);flex-shrink:0;}
+.skills-block{display:flex;flex-direction:column;gap:1.25rem;}
+.skill-row{display:flex;flex-direction:column;gap:.4rem;}
+.skill-top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.04em;}
+.skill-name{color:var(--text);}
+.skill-pct{color:var(--muted);}
+.skill-bar{height:1px;background:var(--border);}
+.skill-fill{height:1px;background:linear-gradient(90deg,var(--accent2),var(--accent));}
+
+#projects{padding:8rem 3rem;background:var(--navy);}
+.proj-filters{display:flex;gap:2rem;margin-bottom:4rem;flex-wrap:wrap;}
+.filter-btn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:none;border:none;color:var(--muted);cursor:pointer;padding:0;font-family:'Inter',sans-serif;font-weight:500;transition:color .2s;position:relative;}
+.filter-btn::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent2);transition:width .2s;}
+.filter-btn.active{color:var(--text);}
+.filter-btn.active::after,.filter-btn:hover::after{width:100%;}
+.filter-btn:hover{color:var(--text);}
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem;}
+.proj-card{cursor:pointer;position:relative;overflow:hidden;background:var(--navy2);transition:transform .3s;}
+.proj-card:hover{transform:translateY(-4px);}
+.proj-card:hover .proj-card-overlay{opacity:1;}
+.proj-card.large{grid-column:span 7;}
+.proj-card.medium{grid-column:span 5;}
+.proj-card.small{grid-column:span 4;}
+
+/* CARD IMAGE — cover para preencher, lightbox para ver completa */
+.proj-card-img{width:100%;aspect-ratio:16/9;background:var(--navy3);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.proj-card-img img{width:100%;height:100%;object-fit:cover;}
+
+.ph-icon{font-size:2.5rem;opacity:.12;}
+.ph-label{font-size:10px;color:var(--muted);letter-spacing:.08em;opacity:.4;text-align:center;padding:0 1rem;}
+.proj-card-overlay{position:absolute;inset:0;background:rgba(18,21,31,.7);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;}
+.overlay-label{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--white);border:1px solid rgba(255,255,255,.3);padding:.6rem 1.5rem;}
+.proj-card-body{padding:1.25rem 1.5rem 1.5rem;}
+.proj-cat{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);margin-bottom:.4rem;}
+.proj-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:.4rem;}
+.proj-short{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:.85rem;}
+.proj-tools{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tool-tag{font-size:9px;padding:.25rem .6rem;border:1px solid var(--border);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;}
+
+/* MODAL PROJETO */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(8,10,18,.9);z-index:200;align-items:center;justify-content:center;padding:2rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--navy2);border:1px solid var(--border);max-width:860px;width:100%;max-height:90vh;overflow-y:auto;}
+.modal-header{padding:2rem 2.5rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:start;gap:1rem;}
+.modal-close{background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;line-height:1;transition:color .2s;}
+.modal-close:hover{color:var(--white);}
+.modal-body{padding:2rem 2.5rem;}
+.modal-imgs{margin-bottom:2rem;}
+.imgs-grid{display:grid;gap:.75rem;}
+.imgs-grid.g1{grid-template-columns:1fr;}
+.imgs-grid.g2{grid-template-columns:1fr 1fr;}
+.imgs-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.imgs-grid.g4{grid-template-columns:1fr 1fr;}
+.imgs-grid.g5{grid-template-columns:1fr 1fr;}
+.imgs-grid.g9{grid-template-columns:1fr 1fr 1fr;}
+
+/* IMAGEM NO MODAL — contain + clicável para fullscreen */
+.modal-img-slot{
+  aspect-ratio:16/9;
+  background:var(--navy3);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:zoom-in;
+  position:relative;
+}
+.modal-img-slot img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:var(--navy3);
+  transition:transform .2s;
+}
+.modal-img-slot:hover img{transform:scale(1.02);}
+.modal-img-slot.span2{grid-column:span 2;}
+
+.modal-section{margin-bottom:1.5rem;}
+.modal-section-title{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);margin-bottom:.75rem;}
+.modal-section p{font-size:.88rem;color:var(--muted);line-height:1.75;}
+.modal-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:1.5rem;}
+.role-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.role-list li{font-size:.85rem;color:var(--muted);padding-left:1.25rem;position:relative;line-height:1.5;}
+.role-list li::before{content:'—';position:absolute;left:0;color:var(--accent2);font-size:.75rem;}
+.modal-tag{font-size:9px;padding:.25rem .65rem;border:1px solid var(--border);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;display:inline-block;margin:.2rem .2rem 0 0;}
+.m-cat{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);margin-bottom:.5rem;}
+.m-name{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--white);}
+.ph-sm{font-size:1.5rem;opacity:.12;}
+.ph-sm-label{font-size:9px;color:var(--muted);opacity:.4;text-align:center;padding:0 .5rem;}
+
+/* LIGHTBOX — imagem a fullscreen ao clicar */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:300;align-items:center;justify-content:center;cursor:zoom-out;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:95vw;max-height:95vh;object-fit:contain;}
+.lightbox-close{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;opacity:.6;transition:opacity .2s;}
+.lightbox-close:hover{opacity:1;}
+
+/* CONTACT */
+#contact{background:var(--navy2);padding:8rem 3rem;}
+.contact-info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2.5rem;margin-top:1rem;}
+.info-item{display:flex;flex-direction:column;gap:.4rem;}
+.info-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);}
+.info-value{font-size:.95rem;color:var(--text);}
+.info-value a{color:var(--text);text-decoration:none;transition:color .2s;}
+.info-value a:hover{color:var(--accent);}
+.cv-link{display:inline-flex;align-items:center;gap:.75rem;margin-top:2.5rem;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--white);text-decoration:none;transition:opacity .2s;border:1px solid var(--border);padding:.75rem 1.5rem;}
+.cv-link:hover{opacity:.7;}
+
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.06em;}
+
+@media(max-width:768px){
+  nav{padding:1.25rem 1.5rem;}
+  #home,#about,#projects,#contact{padding-left:1.5rem;padding-right:1.5rem;}
+  .hero-title{font-size:clamp(3rem,12vw,5rem);}
+  .about-grid{grid-template-columns:1fr;}
+  .proj-card.large,.proj-card.medium,.proj-card.small{grid-column:span 12;}
+  .modal-cols{grid-template-columns:1fr;}
+  .imgs-grid.g2,.imgs-grid.g3,.imgs-grid.g4,.imgs-grid.g5,.imgs-grid.g9{grid-template-columns:1fr;}
+  .modal-img-slot.span2{grid-column:span 1;}
+  .modal-body,.modal-header{padding:1.25rem 1.5rem;}
+  footer{flex-direction:column;gap:.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Rodrigo Silva</span>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-num">01 / 04</div>
+  <div class="hero-inner">
+    <p class="hero-tag">Academic Portfolio · 2023–2026 · IPB Bragança</p>
+    <h1 class="hero-title">Game<br><em>Designer</em><br>& 3D Artist</h1>
+    <div class="hero-bottom">
+      <!-- ✏️ EDITAR: descrição hero -->
+      <p class="hero-desc">Licenciatura em Design de Jogos Digitais <br> Escola Superior de Comunicação, Administração e Turismo (IPB — Instituto Politécnico de Bragança)</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-main">Ver Projetos</a>
+        <a href="#contact" class="btn-ghost">Contactar</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div></div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <p class="section-eyebrow">About</p>
+    <h2 class="section-heading">Rodrigo<br>Silva</h2>
+    <div class="about-grid">
+      <div class="about-bio">
+        <!-- ✏️ EDITAR: bio -->
+        <p>Os videojogos sempre foram mais do que um passatempo, são a razão pela qual escolhi este percurso. Ao longo de três anos na Licenciatura em Design de Jogos Digitais, trabalhei em projetos que cobrem <strong>todos os pipeline de produção</strong>.</p>
+        <p>Da conceção narrativa e criação de personagens à modelação 3D, implementação em motor de jogo e pós-produção audiovisual. Em equipa, assumi frequentemente o papel de <strong>líder</strong>, estando presente em todas as fases do trabalho.</p>
+        <p>Disponível para posição a tempo inteiro — presencial, remota ou híbrida. Aberto a mobilidade nacional e internacional.</p>
+        <div class="tags">
+          <span class="tag">Game Design</span><span class="tag">Level Design</span><span class="tag">3D Modelling</span>
+          <span class="tag">Character Design</span><span class="tag">Narrative Design</span><span class="tag">Motion Design</span>
+          <span class="tag">VFX</span><span class="tag">Storyboarding</span><span class="tag">AI for Games</span>
+        </div>
+        <div class="contact-rows">
+          <!-- ✏️ EDITAR: contactos -->
+          <div class="contact-row"><div class="c-dash"></div><span>Leiria, Portugal</span></div>
+          <div class="contact-row"><div class="c-dash"></div><a href="mailto:rod.alex.alves@gmail.com">rod.alex.alves@gmail.com</a></div>
+          <div class="contact-row"><div class="c-dash"></div><a href="https://linkedin.com/in/rodrigo-silva-9540a4399">linkedin.com/in/rodrigo-silva-9540a4399</a></div>
+          <div class="contact-row"><div class="c-dash"></div><span>Português nativo · Inglês fluente · Espanhol intermédio</span></div>
+        </div>
+      </div>
+      <div class="skills-block">
+        <!-- ✏️ EDITAR: percentagens -->
+        <div class="skill-row"><div class="skill-top"><span class="skill-name">Unity / C#</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+        <div class="skill-row"><div class="skill-top"><span class="skill-name">Blender 3D</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+        <div class="skill-row"><div class="skill-top"><span class="skill-name">Adobe Illustrator</span><span class="skill-pct">35%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+        <div class="skill-row"><div class="skill-top"><span class="skill-name">Adobe Photoshop</span><span class="skill-pct">50%</span></div><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+        <div class="skill-row"><div class="skill-top"><span class="skill-name">DaVinci Resolve / Premiere</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+        <div class="skill-row"><div class="skill-top"><span class="skill-name">After Effects</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+        <div class="skill-row"><div class="skill-top"><span class="skill-name">Audacity / Adobe Audition</span><span class="skill-pct">50%</span></div><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+        <div class="skill-row"><div class="skill-top"><span class="skill-name">GitHub</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <p class="section-eyebrow">Work</p>
+    <h2 class="section-heading">Projetos</h2>
+    <div class="proj-filters">
+      <button class="filter-btn active" onclick="filterProj('all',this)">Todos</button>
+      <button class="filter-btn" onclick="filterProj('unity',this)">Unity</button>
+      <button class="filter-btn" onclick="filterProj('3d',this)">3D & Blender</button>
+      <button class="filter-btn" onclick="filterProj('2d',this)">2D & Arte</button>
+      <button class="filter-btn" onclick="filterProj('av',this)">Audiovisual</button>
+      <button class="filter-btn" onclick="filterProj('design',this)">Game Design</button>
+    </div>
+    <div class="proj-grid" id="proj-grid"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <p class="section-eyebrow">Contact</p>
+    <h2 class="section-heading">Contactos</h2>
+    <div class="contact-info-grid">
+      <!-- ✏️ EDITAR: contactos -->
+      <div class="info-item"><span class="info-label">Email</span><span class="info-value"><a href="mailto:rod.alex.alves@gmail.com">rod.alex.alves@gmail.com</a></span></div>
+      <div class="info-item"><span class="info-label">Telefone</span><span class="info-value">+351 966 269 646</span></div>
+      <div class="info-item"><span class="info-label">LinkedIn</span><span class="info-value"><a href="https://linkedin.com/in/rodrigo-silva-9540a4399">linkedin.com/in/rodrigo-silva-9540a4399</a></span></div>
+      <div class="info-item"><span class="info-label">Localização</span><span class="info-value">Leiria, Portugal</span></div>
+      <div class="info-item"><span class="info-label">Disponibilidade</span><span class="info-value">Tempo inteiro · Presencial / Remoto / Híbrido</span></div>
+    </div>
+    <!-- ✏️ EDITAR: coloca o teu CV na mesma pasta com o nome cv_rodrigo.pdf -->
+    <a href="cv_rodrigo.pdf" class="cv-link">⬇ &nbsp; Download CV</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Rodrigo Silva</span>
+  <span>Game Designer · Leiria, Portugal</span>
+</footer>
+
+<!-- MODAL PROJETO -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div><div class="m-cat" id="m-cat"></div><div class="m-name" id="m-name"></div></div>
+      <button class="modal-close" onclick="closeModalBtn()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-imgs" id="m-imgs"></div>
+      <div class="modal-section"><div class="modal-section-title">Resumo do Projeto</div><p id="m-desc"></p></div>
+      <div class="modal-cols">
+        <div class="modal-section"><div class="modal-section-title">As minhas contribuições</div><ul class="role-list" id="m-mine"></ul></div>
+        <div class="modal-section"><div class="modal-section-title">Contribuições da equipa</div><ul class="role-list" id="m-team"></ul></div>
+      </div>
+      <div class="modal-section"><div class="modal-section-title">Processo de Design</div><p id="m-process"></p></div>
+      <div class="modal-section"><div class="modal-section-title">Ferramentas</div><div id="m-tools"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX fullscreen -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+// =============================================================
+// PROJETOS
+// imgs: nomes dos ficheiros na pasta images/
+// =============================================================
+const projects = [
+  {id:'assets3d',cat:'Design e Produção de Assets 3D',filter:'3d',size:'large',
+   name:'Assets 3D — Módulo de Aterragem',
+   short:'Módulo de aterragem 3D com sistemas integrados: braço robótico, iluminação e transporte de alimentos.',
+   desc:'Design e modelação 3D de um módulo de aterragem complexo. Sistemas integrados: iluminação, motor de aterragem suave, comunicação, braço robótico, preservação e transporte de alimentos.',
+   mine:['Design conceptual e esboços técnicos','Modelação 3D completa em Blender','Texturização PBR e materiais','Gestão do workflow do esboço ao render final'],
+   team:['Revisão técnica dos sistemas','Feedback de proporcionalidade'],
+   process:'Partiu de esboços técnicos e referências de módulos espaciais reais. A modelação foi faseada por sistemas — estrutura base, braço robótico, sistemas de preservação — com renders intermédios para validação.',
+   tools:['Blender','Adobe Illustrator'],
+   // 🖼️ 4 imagens — nomes exatos dos ficheiros em images/
+   imgs:['images/landing_1.jpg','images/landing_2.jpg','images/landing_3.jpg','images/landing_4.jpg'],
+   gridClass:'g4'},
+
+  {id:'kolin',cat:'Character Creation & Development',filter:'3d',size:'medium',
+   name:'Character Bible — "Kolin"',
+   short:'Character Bible completo de um anão inventor de 300 anos para um RPG fantasy.',
+   desc:'Criação completa do Character Bible de Kolin, um anão inventor de 300 anos. Género: Fantasy RPG. Plataforma: PC. Personagem definido por curiosidade, resiliência e ligação à forja e magia rúnica.',
+   mine:['Liderança na estrutura e escrita do Character Bible','Desenvolvimento de história, personalidade e backstory','Concept art e design visual 2D','Modelação 3D do personagem em Blender','Definição de mecânicas de jogo do personagem'],
+   team:['Feedback sobre coerência narrativa','Revisão do documento final'],
+   process:'O processo começou com referências visuais e narrativas de personagens fantasy. Seguiu-se a escrita da história e personalidade, depois esboços de concept art em papel e digital, finalizando com a modelação 3D em Blender.',
+   tools:['Blender','Adobe Illustrator','Photoshop'],
+   // 🖼️ 3 imagens
+   imgs:['images/kolin_sketch1.jpg','images/kolin_sketch2.jpg','images/kolin_render.jpg'],
+   gridClass:'g3'},
+
+  {id:'selfportrait',cat:'Image & Assets 2D',filter:'2d',size:'small',
+   name:'Auto-retrato Digital',
+   short:'Auto-retrato em photobashing e pintura digital, apresentado como poster A3.',
+   desc:'Auto-retrato digital desenvolvido com técnicas de photobashing e pintura digital em Adobe Illustrator. Exploração da identidade pessoal e artística, apresentado como poster A3.',
+   mine:['Conceção e composição do retrato','Aplicação de técnicas de photobashing','Pintura digital e acabamentos','Design do poster A3 final'],
+   team:['Apresentação e feedback em aula'],
+   process:'Partiu de uma fotografia pessoal como base. O photobashing envolveu a seleção e fusão de texturas e elementos visuais, seguido de pintura digital para unificar o estilo.',
+   tools:['Adobe Illustrator','Photoshop'],
+   // 🖼️ 1 imagem
+   imgs:['images/selfportrait.jpg'],
+   gridClass:'g1'},
+
+  {id:'photobash',cat:'Image & Assets 2D',filter:'2d',size:'medium',
+   name:'Photobashing — Igreja',
+   short:'Composição de duas fotografias originais criando uma cena de igreja pós-apocalíptica.',
+   desc:'Composição fotográfica combinando uma fotografia de uma igreja e uma fotografia de um ambiente florestal para criar um resultado imersivo e atmosférico em Photoshop.',
+   mine:['Seleção e preparação das fotografias originais','Composição e fusão das imagens','Ajustes de cor, luz e atmosfera','Resultado final em Photoshop'],
+   team:['Feedback em aula'],
+   process:'As duas fotografias foram selecionadas pela complementaridade — arquitectura da igreja e vegetação densa. O processo focou-se na fusão natural das luzes e sombras para criar uma cena coerente.',
+   tools:['Photoshop'],
+   // 🖼️ 3 imagens
+   imgs:['images/photobash_orig1.jpg','images/photobash_orig2.jpg','images/photobash_final.jpg'],
+   gridClass:'g3'},
+
+  {id:'pixilation',cat:'2D Animation',filter:'2d',size:'small',
+   name:'Animação — Pixilation',
+   short:'Stop-motion frame-a-frame do corpo humano explorando a técnica de pixilation.',
+   desc:'Exploração da técnica de pixilation, aplicando princípios de stop-motion através de animação frame-a-frame do corpo humano.',
+   mine:['Planeamento e storyboard','Captura das fotografias frame a frame','Montagem e edição da sequência animada','Controlo de exposição e iluminação'],
+   team:['Colaboração na captação de imagem'],
+   process:'Planeamento do movimento quadro a quadro antes da captação. A montagem foi feita ajustando o timing de cada frame para criar fluidez de movimento.',
+   tools:['Câmara','Software de edição'],
+   // 🖼️ cardImg: imagem estática para o card
+   // 🖼️ imgs: no modal aparece o GIF animado + a imagem estática
+   // NOTA: coloca images/pixilation_capa.jpg e images/pixilation.gif na pasta images/
+   cardImg:'images/pixilation_capa.jpg',
+   imgs:['images/pixilation.gif','images/pixilation_capa.jpg'],
+   gridClass:'g2'},
+
+  {id:'blender',cat:'3D & Blender',filter:'3d',size:'large',
+   name:'Coleção 3D — Blender',
+   short:'Conjunto de 9 modelos 3D desenvolvidos em Blender ao longo do curso.',
+   desc:'Conjunto de modelos 3D desenvolvidos em Blender ao longo de diferentes unidades curriculares. Exploração de formas, props, mobiliário, personagens e ambientes.',
+   mine:['Modelação de objetos diversos','Exploração de técnicas de sculpting e hard-surface','Aplicação de materiais e texturas PBR','Renders finais para portfólio'],
+   team:['Feedback de docentes por projeto'],
+   process:'Cada modelo foi desenvolvido autonomamente seguindo os princípios de modelação low-poly e hard-surface. O foco foi na eficiência de polígonos e na qualidade dos materiais para render.',
+   tools:['Blender'],
+   // 🖼️ 9 imagens + 1 vídeo MP4 (coloca images/blender_video.mp4 na pasta images/)
+   imgs:['images/blender_1.jpg','images/blender_2.jpg','images/blender_3.jpg','images/blender_4.jpg','images/blender_5.jpg','images/blender_6.jpg','images/blender_7.jpg','images/blender_8.jpg','images/blender_9.jpg'],
+   // 🎬 VÍDEO: coloca o ficheiro na pasta images/ com o nome exato: 0001-0250.mp4
+   video:'images/0001-0250.mp4',
+   gridClass:'g9'},
+
+  {id:'unity',cat:'Unity & Blender',filter:'unity',size:'medium',
+   name:'Simulação de Jogo — Unity & Blender',
+   short:'Simulação de jogo de exploração/aventura desenvolvida em Unity e Blender.',
+   desc:'Simulação de jogo académico em Unity e Blender. Género: Exploração/Aventura. Plataforma: PC. Motor: Unity. Objetivo: explorar a relação entre ambiente, personagem e gameplay transmitindo narrativa e atmosfera de forma coesa.',
+   mine:['Liderança criativa e coordenação do projeto','Modelação 3D de personagens e ambientes em Blender'],
+   team:['Desenvolvimento de assets adicionais','Testes de gameplay e feedback','Documentação de projeto'],
+   process:'O processo partiu de esboços de level design e referências visuais, seguido de prototipagem em Unity com assets placeholder. A iteração focou-se na atmosfera e na fluidez do movimento, com ajustes de iluminação nas fases finais.',
+   tools:['Unity','C#','Blender','GitHub'],
+   // 🖼️ 5 imagens
+   imgs:['images/unity_1.jpg','images/unity_2.jpg','images/unity_3.jpg','images/unity_4.jpg','images/unity_5.jpg'],
+   gridClass:'g5'},
+
+  {id:'speedrace',cat:'Game Engines / Design Documentation',filter:'unity',size:'medium',
+   name:'Speed Race — Jogo Mobile',
+   short:'Jogo de corrida arcade mobile inspirado nos clássicos dos anos 80. Plataforma: Android/iOS.',
+   desc:'Speed Race é um jogo de corrida arcade mobile inspirado nos clássicos dos anos 80 (Road Fighter, Gran Trak 10, Pole Position). Género: Arcade / Corrida. Plataforma: Mobile (Android/iOS). Motor: Unity. O jogador conduz um carro evitando colisões, com velocidade e dificuldade progressivas. Classificação PEGI 3.',
+   mine:['Game Designer — conceção e documentação completa (GDD)','Desenvolvimento em Unity com C#','Sistema de pontuação dinâmico e contador de velocidade','Sistema de vidas limitadas e colecionáveis','Documentação de design: mecânicas, dinâmicas, estética, acessibilidade e moodboards'],
+   team:['NIX (A50917) — Game Designer, desenvolvimento Unity'],
+   process:'O projeto começou com o Executive Summary e GDD detalhado. As mecânicas core foram definidas — movimento por swipe, velocidade progressiva, geração procedural de desafios. O desenvolvimento em Unity seguiu iterações com playtesting, ajustando dificuldade e feedback visual. Inclui modo para daltónicos.',
+   tools:['Unity','C#','Blender','Adobe Illustrator'],
+   // 🖼️ 1 imagem
+   imgs:['images/speedrace.jpg'],
+   gridClass:'g1'},
+
+  {id:'av',cat:'Vídeo / VFX / Motion Design',filter:'av',size:'small',
+   name:'Produção Audiovisual & Motion Design',
+   short:'Pós-produção audiovisual: edição, color grading, VFX e motion design.',
+   desc:'Liderança nos workflows de pós-produção audiovisual: edição, color grading, motion tracking e integração de elementos digitais. Pipeline completo da captação à exportação.',
+   mine:['Edição de vídeo e color grading em DaVinci Resolve','Motion tracking e compositing em After Effects','Integração de elementos digitais em footage real','Mixagem e edição de áudio'],
+   team:['Captação de imagem','Direção de atores/movimento'],
+   process:'Storyboard e captação primeiro. Na pós-produção, color grading para definir atmosfera, seguido de compositing VFX e finalização com motion design e áudio.',
+   tools:['DaVinci Resolve','Adobe Premiere','After Effects','Audacity','Adobe Audition'],
+   // sem imagens
+   imgs:[],
+   gridClass:'g1'}
+];
+
+// =============================================================
+// RENDERIZAÇÃO — não editar abaixo desta linha
+// =============================================================
+function openLightbox(src){
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightbox-img').src = src;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function makeImgSlot(src, span2){
+  const spanClass = span2 ? ' span2' : '';
+  return `<div class="modal-img-slot${spanClass}" onclick="openLightbox('${src}')">
+    <img src="${src}" alt="" onerror="this.parentNode.innerHTML='<div class=\\'ph-sm\\'>🖼</div><div class=\\'ph-sm-label\\'>${src.split('/').pop()}</div>'">
+  </div>`;
+}
+
+function makeImgGrid(imgs, cls){
+  if(!imgs || imgs.length === 0) return '';
+  return `<div class="imgs-grid ${cls}">${imgs.map((s,i) => makeImgSlot(s, cls==='g5' && i===0)).join('')}</div>`;
+}
+
+function renderProjects(f){
+  const grid = document.getElementById('proj-grid');
+  const list = f === 'all' ? projects : projects.filter(p => p.filter === f);
+  grid.innerHTML = list.map(p => {
+    const hasImg = p.imgs && p.imgs.length > 0;
+    const cardSrc = p.cardImg || (hasImg ? p.imgs[0] : null);
+    const firstImg = cardSrc
+      ? `<img src="${cardSrc}" alt="${p.name}" onerror="this.parentNode.innerHTML='<div class=\\'ph-icon\\'>🎮</div><div class=\\'ph-label\\'>${cardSrc.split('/').pop()}</div>'">`
+      : '';
+    return `
+    <div class="proj-card ${p.size}" onclick="openModal('${p.id}')">
+      <div class="proj-card-img" style="${!cardSrc?'display:none':''}"> ${firstImg}</div>
+      <div class="proj-card-overlay"><span class="overlay-label">Ver Projeto</span></div>
+      <div class="proj-card-body">
+        <div class="proj-cat">${p.cat}</div>
+        <div class="proj-name">${p.name}</div>
+        <div class="proj-short">${p.short}</div>
+        <div class="proj-tools">${p.tools.map(t=>`<span class="tool-tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openModal(id){
+  const p = projects.find(x => x.id === id);
+  document.getElementById('m-cat').textContent = p.cat;
+  document.getElementById('m-name').textContent = p.name;
+  document.getElementById('m-desc').textContent = p.desc;
+  document.getElementById('m-mine').innerHTML = p.mine.map(r=>`<li>${r}</li>`).join('');
+  document.getElementById('m-team').innerHTML = p.team.map(r=>`<li>${r}</li>`).join('');
+  document.getElementById('m-process').textContent = p.process;
+  document.getElementById('m-tools').innerHTML = p.tools.map(t=>`<span class="modal-tag">${t}</span>`).join('');
+
+  let mediaHtml = '';
+  if(p.imgs && p.imgs.length > 0) mediaHtml += makeImgGrid(p.imgs, p.gridClass);
+  if(p.video) mediaHtml += `
+    <div style="margin-top:.75rem;">
+      <video controls style="width:100%;border-radius:2px;background:#000;display:block;" preload="metadata">
+        <source src="${p.video}" type="video/mp4">
+      </video>
+    </div>`;
+  document.getElementById('m-imgs').innerHTML = mediaHtml;
+
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e){ if(e.target === document.getElementById('modal')) closeModalBtn(); }
+function closeModalBtn(){ document.getElementById('modal').classList.remove('open'); document.body.style.overflow = ''; }
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    closeLightbox();
+    closeModalBtn();
+  }
+});
+
+renderProjects('all');
+</script>
+</body>
+</html>
